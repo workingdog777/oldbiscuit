@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>老餅之達人 - 跟餅之顏色整餅</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入復古繁體中文字體 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* 自訂懷舊餅家主題樣式 */
+        :root {
+            --bg-cream: #fdf6e3;
+            --bg-grid: rgba(180, 120, 60, 0.08);
+            --wood-dark: #4a2e1b;
+            --wood-mid: #734627;
+            --wood-light: #a66c3e;
+            --vintage-red: #c93b2b;
+            --vintage-green: #2d8a56;
+            --vintage-gold: #e5a928;
+            --ink-dark: #2c1a0e;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: var(--bg-cream);
+            background-image: 
+                linear-gradient(var(--bg-grid) 1px, transparent 1px),
+                linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px);
+            background-size: 28px 28px;
+            color: var(--ink-dark);
+            overflow: hidden;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: manipulation;
+        }
+
+        .font-signboard {
+            font-family: 'Noto Serif TC', serif;
+        }
+
+        /* 復古招牌外框 */
+        .signboard-frame {
+            background: linear-gradient(180deg, #b8291d 0%, #8c1b12 100%);
+            border: 4px solid #f2c94c;
+            box-shadow: 0 6px 0 #4a2e1b, 0 12px 24px rgba(74, 46, 27, 0.35), inset 0 0 12px rgba(0,0,0,0.4);
+        }
+
+        /* 木質軌道樣式 */
+        .wood-track {
+            background: linear-gradient(180deg, #5c3a21 0%, #3d2413 15%, #4a2e1b 50%, #361e0f 85%, #29160b 100%);
+            border-top: 6px solid #a66c3e;
+            border-bottom: 8px solid #29160b;
+            box-shadow: inset 0 8px 16px rgba(0,0,0,0.6), 0 10px 20px rgba(0,0,0,0.25);
+        }
+
+        /* 輸送帶條紋動畫 */
+        .conveyor-stripes {
+            background-image: repeating-linear-gradient(
+                90deg,
+                transparent,
+                transparent 48px,
+                rgba(255, 220, 160, 0.06) 48px,
+                rgba(255, 220, 160, 0.06) 56px
+            );
+        }
+
+        /* 遊戲按鈕物理按壓感 */
+        .pad-btn {
+            transition: transform 0.07s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.07s, filter 0.07s;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .pad-btn:active, .pad-btn.active {
+            transform: scale(0.91) translateY(6px);
+            filter: brightness(1.18);
+        }
+
+        .pad-green {
+            background: radial-gradient(circle at 35% 30%, #4ec47d 0%, #2d8a56 55%, #1b5c37 100%);
+            border: 5px solid #e6f5ec;
+            box-shadow: 0 8px 0 #134026, 0 14px 20px rgba(0,0,0,0.3);
+        }
+        .pad-green.active {
+            box-shadow: 0 2px 0 #134026, 0 0 28px rgba(78, 196, 125, 0.85);
+        }
+
+        .pad-gold {
+            background: radial-gradient(circle at 35% 30%, #ffe47a 0%, #e5a928 55%, #b57b0e 100%);
+            border: 5px solid #fff7d6;
+            box-shadow: 0 8px 0 #7a5105, 0 14px 20px rgba(0,0,0,0.3);
+        }
+        .pad-gold.active {
+            box-shadow: 0 2px 0 #7a5105, 0 0 34px rgba(255, 215, 64, 0.95);
+        }
+
+        .pad-red {
+            background: radial-gradient(circle at 35% 30%, #f06553 0%, #c93b2b 55%, #8f2115 100%);
+            border: 5px solid #fceae8;
+            box-shadow: 0 8px 0 #5e130b, 0 14px 20px rgba(0,0,0,0.3);
+        }
+        .pad-red.active {
+            box-shadow: 0 2px 0 #5e130b, 0 0 28px rgba(240, 101, 83, 0.85);
+        }
+
+        /* 開始按鈕 */
+        .retro-btn {
+            transition: all 0.12s ease;
+            box-shadow: 0 5px 0 var(--wood-dark), 0 10px 16px rgba(0,0,0,0.2);
+        }
+        .retro-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 0 var(--wood-dark), 0 12px 20px rgba(0,0,0,0.25);
+        }
+        .retro-btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 var(--wood-dark), 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        /* 紙質卡片 */
+        .paper-card {
+            background-color: #fffaf0;
+            border: 3px solid var(--wood-mid);
+            box-shadow: 0 8px 0 rgba(74, 46, 27, 0.25), 0 16px 32px rgba(74, 46, 27, 0.15);
+        }
+
+        /* 懷舊中式窗花邊框裝飾 */
+        .lattice-border {
+            background-image: repeating-linear-gradient(
+                45deg,
+                rgba(166, 108, 62, 0.18) 0,
+                rgba(166, 108, 62, 0.18) 4px,
+                transparent 4px,
+                transparent 12px
+            ),
+            repeating-linear-gradient(
+                -45deg,
+                rgba(166, 108, 62, 0.18) 0,
+                rgba(166, 108, 62, 0.18) 4px,
+                transparent 4px,
+                transparent 12px
+            );
+        }
+
+        /* 烘焗熱度條閃爍 */
+        @keyframes oven-glow {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.25) drop-shadow(0 0 6px #ffae00); }
+        }
+        .heat-full {
+            animation: oven-glow 0.8s infinite;
+        }
+    </style>
+</head>
+<body class="h-screen w-screen flex flex-col items-center justify-between relative">
+
+    <!-- 頂部懷舊招牌與狀態列 -->
+    <header class="w-full max-w-5xl px-3 pt-3 pb-1 flex flex-wrap items-center justify-between gap-2 z-10">
+        <!-- 招牌 -->
+        <div class="signboard-frame rounded-xl px-4 py-1.5 flex items-center gap-2">
+            <span class="text-xl sm:text-2xl">🥮</span>
+            <div>
+                <h1 class="font-signboard font-black text-lg sm:text-2xl text-[#ffe885] tracking-wider leading-none drop-shadow">老餅之達人</h1>
+                <p class="text-[10px] sm:text-xs text-[#ffd2a6] font-bold tracking-widest mt-0.5">跟餅之顏色整餅</p>
+            </div>
+        </div>
+
+        <!-- 遊戲數值顯示 -->
+        <div class="flex items-center gap-2 sm:gap-4 flex-1 justify-end">
+            <!-- 分數 -->
+            <div class="bg-[#fffaf0] border-2 border-[#734627] rounded-xl px-3 py-1 shadow-sm text-right min-w-[90px] sm:min-w-[120px]">
+                <div class="text-[10px] font-bold text-[#8c5a32] leading-none">總分 SCORE</div>
+                <div id="ui-score" class="font-signboard font-black text-lg sm:text-2xl text-[#2c1a0e] tabular-nums leading-tight">0</div>
+            </div>
+
+            <!-- 連擊數 -->
+            <div class="bg-[#fffaf0] border-2 border-[#c93b2b] rounded-xl px-3 py-1 shadow-sm text-center min-w-[70px] sm:min-w-[90px]">
+                <div class="text-[10px] font-bold text-[#c93b2b] leading-none">連擊 COMBO</div>
+                <div id="ui-combo" class="font-signboard font-black text-lg sm:text-2xl text-[#c93b2b] tabular-nums leading-tight">0</div>
+            </div>
+
+            <!-- 剩餘時間 -->
+            <div class="bg-[#4a2e1b] border-2 border-[#f2c94c] rounded-xl px-3 py-1 shadow-sm text-center min-w-[60px]">
+                <div class="text-[10px] font-bold text-[#f2c94c] leading-none">時間</div>
+                <div id="ui-time" class="font-mono font-black text-lg sm:text-2xl text-white tabular-nums leading-tight">60</div>
+            </div>
+
+            <!-- 靜音開關與即時重玩按鈕 -->
+            <div class="flex items-center gap-1.5">
+                <button id="btn-mute" onclick="toggleMute()" class="bg-[#fffaf0] hover:bg-[#f5e6cc] border-2 border-[#734627] rounded-xl w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center shadow-sm text-lg transition active:scale-95" title="音效開關" aria-label="音效開關">🔊</button>
+                <button id="btn-restart-top" onclick="instantRestart()" class="bg-[#fffaf0] hover:bg-[#f5e6cc] border-2 border-[#734627] rounded-xl w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center shadow-sm text-lg transition active:scale-95" title="即刻重玩" aria-label="即刻重玩">🔄</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 烘焗熱度條（類似魂槽） -->
+    <div class="w-full max-w-5xl px-3 py-1 z-10 flex items-center gap-2">
+        <span class="text-xs sm:text-sm font-black text-[#734627] whitespace-nowrap">🔥 烘焗熱度</span>
+        <div class="flex-1 h-5 sm:h-6 bg-[#3d2413] rounded-full border-2 border-[#a66c3e] p-0.5 relative overflow-hidden shadow-inner">
+            <!-- 過關達標線 (70%) -->
+            <div class="absolute top-0 bottom-0 left-[70%] w-0.5 bg-[#ffe885] z-10 shadow-[0_0_6px_#fff]"></div>
+            <div id="ui-heat-bar" class="h-full rounded-full transition-all duration-150 bg-gradient-to-r from-[#d97706] via-[#f59e0b] to-[#ef4444]" style="width: 15%;"></div>
+        </div>
+        <span id="ui-heat-text" class="text-xs font-black text-[#c93b2b] w-10 text-right tabular-nums">15%</span>
+    </div>
+
+    <!-- 中央主要遊戲軌道區域 (Canvas) -->
+    <main class="w-full flex-1 flex flex-col items-center justify-center relative min-h-[200px] sm:min-h-[260px]">
+        <!-- 裝飾背景字 -->
+        <div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-[0.04] overflow-hidden">
+            <span class="font-signboard font-black text-[120px] sm:text-[180px] text-[#734627] whitespace-nowrap select-none">懷舊餅家</span>
+        </div>
+
+        <!-- 橫向木質輸送帶 Canvas 容器 -->
+        <div class="w-full wood-track conveyor-stripes relative h-[170px] sm:h-[220px] flex items-center" id="track-container">
+            <canvas id="gameCanvas" class="w-full h-full block"></canvas>
+        </div>
+
+        <!-- 操作提示標籤 -->
+        <div class="w-full max-w-5xl px-4 mt-2 flex justify-between text-xs sm:text-sm font-bold text-[#734627]/80">
+            <span>⬅️ 看準左邊「烘焗爐圈」拍打</span>
+            <span id="ui-difficulty-badge" class="bg-[#e8d5b5] px-2 py-0.5 rounded-md border border-[#a66c3e]">準備開爐</span>
+        </div>
+    </main>
+
+    <!-- 下方大尺寸圓形色塊操作區（支援滑鼠／觸控／鍵盤連動） -->
+    <footer class="w-full max-w-3xl px-4 pb-5 pt-2 flex items-center justify-center gap-4 sm:gap-10 z-10">
+        <!-- 綠色餅按鈕 -->
+        <button id="btn-green" class="pad-btn pad-green rounded-full w-24 h-24 sm:w-32 sm:h-32 flex flex-col items-center justify-center text-white focus:outline-none" aria-label="綠豆餅">
+            <span class="text-2xl sm:text-3xl leading-none mb-1">🟢</span>
+            <span class="font-signboard font-black text-base sm:text-xl leading-none drop-shadow">綠豆餅</span>
+            <span class="text-[11px] sm:text-xs font-black bg-black/25 px-2 py-0.5 rounded-full mt-1.5 tracking-wider">D / F</span>
+        </button>
+
+        <!-- 金黃大餅按鈕 -->
+        <button id="btn-gold" class="pad-btn pad-gold rounded-full w-28 h-28 sm:w-36 sm:h-36 flex flex-col items-center justify-center text-[#3d2413] focus:outline-none -mt-3 sm:-mt-5" aria-label="金黃大餅">
+            <span class="text-3xl sm:text-4xl leading-none mb-1">🌟</span>
+            <span class="font-signboard font-black text-base sm:text-xl leading-none drop-shadow">蛋撻王</span>
+            <span class="text-[11px] sm:text-xs font-black bg-white/45 px-2.5 py-0.5 rounded-full mt-1.5 tracking-wider">SPACE</span>
+        </button>
+
+        <!-- 紅色餅按鈕 -->
+        <button id="btn-red" class="pad-btn pad-red rounded-full w-24 h-24 sm:w-32 sm:h-32 flex flex-col items-center justify-center text-white focus:outline-none" aria-label="紅豆餅">
+            <span class="text-2xl sm:text-3xl leading-none mb-1">🔴</span>
+            <span class="font-signboard font-black text-base sm:text-xl leading-none drop-shadow">紅豆餅</span>
+            <span class="text-[11px] sm:text-xs font-black bg-black/25 px-2 py-0.5 rounded-full mt-1.5 tracking-wider">J / K</span>
+        </button>
+    </footer>
+
+    <!-- 開始畫面 Modal -->
+    <div id="overlay-start" class="fixed inset-0 bg-[#2c1a0e]/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="paper-card rounded-3xl max-w-md w-full p-6 sm:p-8 text-center relative overflow-hidden">
+            <div class="h-2.5 w-full lattice-border rounded-full mb-4 opacity-80"></div>
+            <div class="signboard-frame rounded-2xl py-3 px-4 mb-4 inline-block">
+                <h2 class="font-signboard font-black text-3xl sm:text-4xl text-[#ffe885] tracking-widest">老餅之達人</h2>
+                <p class="text-xs sm:text-sm text-[#ffd2a6] font-bold tracking-[0.2em] mt-1">跟餅之顏色整餅</p>
+            </div>
+
+            <p class="text-sm font-bold text-[#5c3a21] mb-4">睇準餅餅滾入左邊烘焗爐圈，跟住節拍撳掣整靚餅！</p>
+
+            <!-- 顏色按鍵說明 -->
+            <div class="bg-[#f5e6cc] border-2 border-[#c29b70] rounded-2xl p-3 mb-5 grid grid-cols-3 gap-2 text-xs font-bold">
+                <div class="flex flex-col items-center">
+                    <div class="w-9 h-9 rounded-full bg-[#2d8a56] border-2 border-white shadow flex items-center justify-center text-white font-black mb-1">綠</div>
+                    <span class="text-[#1b5c37]">綠豆餅</span>
+                    <span class="text-[11px] bg-white px-1.5 py-0.5 rounded mt-0.5 border border-[#c29b70]">D / F</span>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div class="w-10 h-10 rounded-full bg-[#e5a928] border-2 border-white shadow flex items-center justify-center text-[#3d2413] font-black mb-1">金</div>
+                    <span class="text-[#8f5e06]">蛋撻王 (高分)</span>
+                    <span class="text-[11px] bg-white px-1.5 py-0.5 rounded mt-0.5 border border-[#c29b70]">空白鍵</span>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div class="w-9 h-9 rounded-full bg-[#c93b2b] border-2 border-white shadow flex items-center justify-center text-white font-black mb-1">紅</div>
+                    <span class="text-[#8f2115]">紅豆餅</span>
+                    <span class="text-[11px] bg-white px-1.5 py-0.5 rounded mt-0.5 border border-[#c29b70]">J / K</span>
+                </div>
+            </div>
+
+            <!-- 難度選擇 -->
+            <div class="flex flex-col sm:flex-row gap-3">
+                <button onclick="startGame('apprentice')" class="retro-btn flex-1 bg-[#2d8a56] hover:bg-[#36a165] text-white font-signboard font-black text-lg py-3 rounded-2xl border-2 border-[#e6f5ec]">
+                    🌱 學徒（輕鬆）
+                </button>
+                <button onclick="startGame('master')" class="retro-btn flex-1 bg-[#c93b2b] hover:bg-[#de4433] text-white font-signboard font-black text-lg py-3 rounded-2xl border-2 border-[#fceae8]">
+                    🔥 師傅（挑戰）
+                </button>
+            </div>
+            <p class="text-[11px] text-[#8c5a32] mt-4 font-medium">💡 手機及平板可直接點擊下方三個大圓形按鈕遊玩<br>曲長約 60 秒 · 建議開啟音效體驗最佳節奏感</p>
+        </div>
+    </div>
+
+    <!-- 結算畫面 Modal -->
+    <div id="overlay-result" class="fixed inset-0 bg-[#2c1a0e]/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="paper-card rounded-3xl max-w-md w-full p-6 sm:p-7 text-center relative">
+            <div class="text-xs font-black tracking-widest text-[#8c5a32] uppercase mb-1">本爐出爐結算</div>
+            <div id="res-rank-title" class="font-signboard font-black text-3xl sm:text-4xl text-[#c93b2b] mb-1 drop-shadow-sm">出爐餅神</div>
+            <div id="res-rank-desc" class="text-xs sm:text-sm font-bold text-[#734627] mb-4">街坊排晒長龍等買你整嘅餅！</div>
+
+            <!-- 總分與最高連擊 -->
+            <div class="grid grid-cols-2 gap-3 mb-4">
+                <div class="bg-[#fdf2d6] border-2 border-[#e5a928] rounded-2xl p-3">
+                    <div class="text-[11px] font-bold text-[#8f5e06]">最終總分</div>
+                    <div id="res-score" class="font-signboard font-black text-2xl sm:text-3xl text-[#2c1a0e]">0</div>
+                </div>
+                <div class="bg-[#fceae8] border-2 border-[#c93b2b] rounded-2xl p-3">
+                    <div class="text-[11px] font-bold text-[#8f2115]">最高連擊</div>
+                    <div id="res-max-combo" class="font-signboard font-black text-2xl sm:text-3xl text-[#c93b2b]">0</div>
+                </div>
+            </div>
+
+            <!-- 判定統計 -->
+            <div class="bg-[#f5e6cc] border-2 border-[#c29b70] rounded-2xl p-3 mb-5 flex justify-around text-sm font-bold">
+                <div>
+                    <div class="text-[#b57b0e]">完美！</div>
+                    <div id="res-perfect" class="font-black text-lg text-[#2c1a0e]">0</div>
+                </div>
+                <div class="w-px bg-[#c29b70]"></div>
+                <div>
+                    <div class="text-[#2d8a56]">好！</div>
+                    <div id="res-good" class="font-black text-lg text-[#2c1a0e]">0</div>
+                </div>
+                <div class="w-px bg-[#c29b70]"></div>
+                <div>
+                    <div class="text-[#666666]">整燶咗！</div>
+                    <div id="res-miss" class="font-black text-lg text-[#2c1a0e]">0</div>
+                </div>
+            </div>
+
+            <button onclick="resetToStart()" class="retro-btn w-full bg-[#e5a928] hover:bg-[#f0b93c] text-[#2c1a0e] font-signboard font-black text-xl py-3 rounded-2xl border-2 border-[#fff7d6]">
+                🔄 再整一爐！
+            </button>
+        </div>
+    </div>
+
+    <script>
+        /* ==========================================================================
+           「老餅之達人」核心遊戲引擎與 Web Audio API 音效合成器
+           ========================================================================== */
+
+        // ---------- 1. Web Audio API 即時合成音效與背景節奏音樂 ----------
+        class BakeryAudio {
+            constructor() {
+                this.ctx = null;
+                this.isPlayingBGM = false;
+                this.bgmTimer = null;
+                this.beatStep = 0;
+                this.isMuted = false;
+            }
+
+            toggleMute() {
+                this.isMuted = !this.isMuted;
+                return this.isMuted;
+            }
+
+            init() {
+                if (!this.ctx) {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    this.ctx = new AudioCtx();
+                }
+                if (this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+            }
+
+            // 擊中音效：綠豆餅（清脆木魚聲）
+            playGreenHit() {
+                if (!this.ctx || this.isMuted) return;
+                const now = this.ctx.currentTime;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(620, now);
+                osc.frequency.exponentialRampToValueAtTime(280, now + 0.08);
+                gain.gain.setValueAtTime(0.45, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.09);
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.1);
+            }
+
+            // 擊中音效：紅豆餅（厚實太鼓聲）
+            playRedHit() {
+                if (!this.ctx || this.isMuted) return;
+                const now = this.ctx.currentTime;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(190, now);
+                osc.frequency.exponentialRampToValueAtTime(55, now + 0.14);
+                gain.gain.setValueAtTime(0.65, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.16);
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.17);
+            }
+
+            // 擊中音效：金黃蛋撻王（烤爐「叮！」一聲出爐音效）
+            playGoldHit() {
+                if (!this.ctx || this.isMuted) return;
+                const now = this.ctx.currentTime;
+                const freqs = [1046.5, 1318.5, 1568.0]; // C6, E6, G6 和弦叮聲
+                freqs.forEach((f, idx) => {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(f, now + idx * 0.02);
+                    gain.gain.setValueAtTime(0.28, now + idx * 0.02);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45 + idx * 0.05);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now + idx * 0.02);
+                    osc.stop(now + 0.52);
+                });
+            }
+
+            // 整燶咗／按錯音效（低沉悶響）
+            playMiss() {
+                if (!this.ctx || this.isMuted) return;
+                const now = this.ctx.currentTime;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(110, now);
+                osc.frequency.linearRampToValueAtTime(65, now + 0.15);
+                gain.gain.setValueAtTime(0.18, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.17);
+            }
+
+            // 復古五聲音階輕快節奏背景音樂 (BPM ~ 116-120)
+            startBGM(bpm) {
+                this.stopBGM();
+                this.isPlayingBGM = true;
+                this.beatStep = 0;
+                const stepMs = (60 / bpm / 2) * 1000; // 八分音符間隔
+
+                // 懷舊香港街頭感五聲音階 (C D E G A)
+                const melody = [
+                    523.25, 0, 587.33, 659.25, 783.99, 0, 659.25, 587.33,
+                    523.25, 0, 392.00, 440.00, 523.25, 523.25, 0, 0,
+                    659.25, 0, 783.99, 880.00, 783.99, 659.25, 587.33, 0,
+                    523.25, 440.00, 392.00, 440.00, 523.25, 0, 392.00, 0
+                ];
+                const bass = [
+                    130.81, 0, 196.00, 0, 130.81, 0, 196.00, 0,
+                    146.83, 0, 220.00, 0, 196.00, 0, 146.83, 0
+                ];
+
+                this.bgmTimer = setInterval(() => {
+                    if (!this.isPlayingBGM || !this.ctx || this.isMuted) return;
+                    const now = this.ctx.currentTime;
+                    const mFreq = melody[this.beatStep % melody.length];
+                    const bFreq = bass[this.beatStep % bass.length];
+
+                    // 輕快主旋律 (方波濾波復古味)
+                    if (mFreq > 0) {
+                        const osc = this.ctx.createOscillator();
+                        const gain = this.ctx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(mFreq, now);
+                        gain.gain.setValueAtTime(0.06, now);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+                        osc.connect(gain);
+                        gain.connect(this.ctx.destination);
+                        osc.start(now);
+                        osc.stop(now + 0.17);
+                    }
+
+                    // 低音拍子
+                    if (bFreq > 0) {
+                        const osc = this.ctx.createOscillator();
+                        const gain = this.ctx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(bFreq, now);
+                        gain.gain.setValueAtTime(0.11, now);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+                        osc.connect(gain);
+                        gain.connect(this.ctx.destination);
+                        osc.start(now);
+                        osc.stop(now + 0.23);
+                    }
+
+                    // 簡單沙槌拍點 (Hi-hat)
+                    if (this.beatStep % 2 === 1) {
+                        const osc = this.ctx.createOscillator();
+                        const gain = this.ctx.createGain();
+                        osc.type = 'square';
+                        osc.frequency.setValueAtTime(1400, now);
+                        gain.gain.setValueAtTime(0.015, now);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.03);
+                        osc.connect(gain);
+                        gain.connect(this.ctx.destination);
+                        osc.start(now);
+                        osc.stop(now + 0.035);
+                    }
+
+                    this.beatStep++;
+                }, stepMs);
+            }
+
+            stopBGM() {
+                this.isPlayingBGM = false;
+                if (this.bgmTimer) {
+                    clearInterval(this.bgmTimer);
+                    this.bgmTimer = null;
+                }
+            }
+        }
+
+        const audio = new BakeryAudio();
+
+        // ---------- 2. 遊戲狀態與常數 ----------
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        const trackContainer = document.getElementById('track-container');
+
+        const GAME_DURATION = 60; // 曲長 60 秒
+        let gameState = 'menu'; // menu | playing | ended
+        let difficulty = 'apprentice';
+        let bpm = 116;
+        let startTime = 0;
+        let elapsedSec = 0;
+        let lastFrameTime = 0;
+        let animFrameId = null;
+
+        // 計分與統計
+        let score = 0;
+        let combo = 0;
+        let maxCombo = 0;
+        let heat = 15; // 烘焗熱度 0~100
+        let countPerfect = 0;
+        let countGood = 0;
+        let countMiss = 0;
+
+        // 軌道上的餅 (Notes) 與粒子/浮動判定文字
+        let notes = [];
+        let particles = [];
+        let judgeTexts = [];
+        let targetPulse = 0; // 判定圈震動縮放效果
+        let conveyorOffset = 0;
+
+        // DOM 快取
+        const uiScore = document.getElementById('ui-score');
+        const uiCombo = document.getElementById('ui-combo');
+        const uiTime = document.getElementById('ui-time');
+        const uiHeatBar = document.getElementById('ui-heat-bar');
+        const uiHeatText = document.getElementById('ui-heat-text');
+        const uiDiffBadge = document.getElementById('ui-difficulty-badge');
+
+        const btnGreen = document.getElementById('btn-green');
+        const btnGold = document.getElementById('btn-gold');
+        const btnRed = document.getElementById('btn-red');
+
+        // 響應式調整 Canvas 尺寸
+        function resizeCanvas() {
+            const rect = trackContainer.getBoundingClientRect();
+            canvas.width = rect.width * (window.devicePixelRatio || 1);
+            canvas.height = rect.height * (window.devicePixelRatio || 1);
+            ctx.setTransform(1, 0, 0, 1, 0, 0);
+            ctx.scale(window.devicePixelRatio || 1, window.devicePixelRatio || 1);
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        // 取得判定圈座標（左側）
+        function getTargetPos() {
+            const w = trackContainer.clientWidth;
+            const h = trackContainer.clientHeight;
+            return {
+                x: Math.max(68, Math.min(130, w * 0.16)),
+                y: h / 2
+            };
+        }
+
+        // ---------- 3. 譜面自動生成演算法 ----------
+        function generateChart(diff) {
+            notes = [];
+            bpm = diff === 'master' ? 120 : 114;
+            const beatSec = 60 / bpm;
+            const startDelay = 2.0; // 前兩秒預備
+            const endTime = GAME_DURATION - 1.5;
+
+            let t = startDelay;
+            while (t < endTime) {
+                const progress = t / GAME_DURATION; // 0~1，越後面越緊湊
+                let r = Math.random();
+
+                // 決定顏色：金黃大餅較少但高分
+                let type = 'red';
+                if (r < 0.13) type = 'gold';
+                else if (r < 0.56) type = 'green';
+                else type = 'red';
+
+                notes.push({
+                    time: t,
+                    type: type,
+                    hit: false,
+                    missed: false
+                });
+
+                // 決定下一顆餅的間隔
+                let interval = beatSec;
+                if (diff === 'apprentice') {
+                    // 學徒：主要為一拍或兩拍
+                    interval = Math.random() < (0.25 + progress * 0.25) ? beatSec : beatSec * 2;
+                    if (type === 'gold') interval = beatSec * 2;
+                } else {
+                    // 師傅：加入半拍連打與高密度節奏
+                    const density = Math.random();
+                    if (density < 0.25 + progress * 0.25 && type !== 'gold') {
+                        interval = beatSec * 0.5;
+                    } else if (density < 0.85) {
+                        interval = beatSec;
+                    } else {
+                        interval = beatSec * 1.5;
+                    }
+                    if (type === 'gold') interval = beatSec * 1.5;
+                }
+                t += interval;
+            }
+        }
+
+        // ---------- 4. 遊戲流程控制 ----------
+        function startGame(selectedDiff) {
+            audio.init();
+            difficulty = selectedDiff;
+            document.getElementById('overlay-start').classList.add('hidden');
+            document.getElementById('overlay-result').classList.add('hidden');
+            document.getElementById('overlay-result').classList.remove('flex');
+
+            score = 0;
+            combo = 0;
+            maxCombo = 0;
+            heat = 15;
+            countPerfect = 0;
+            countGood = 0;
+            countMiss = 0;
+            particles = [];
+            judgeTexts = [];
+            elapsedSec = 0;
+
+            uiDiffBadge.textContent = difficulty === 'master' ? '🔥 師傅級挑戰' : '🌱 學徒級練習';
+            updateHUD();
+
+            generateChart(difficulty);
+            gameState = 'playing';
+            startTime = performance.now();
+            lastFrameTime = startTime;
+            audio.startBGM(bpm);
+
+            if (animFrameId) cancelAnimationFrame(animFrameId);
+            animFrameId = requestAnimationFrame(gameLoop);
+        }
+
+        function resetToStart() {
+            audio.stopBGM();
+            gameState = 'menu';
+            document.getElementById('overlay-result').classList.add('hidden');
+            document.getElementById('overlay-result').classList.remove('flex');
+            document.getElementById('overlay-start').classList.remove('hidden');
+            uiDiffBadge.textContent = '準備開爐';
+        }
+
+        function toggleMute() {
+            audio.init();
+            const muted = audio.toggleMute();
+            const btn = document.getElementById('btn-mute');
+            btn.textContent = muted ? '🔇' : '🔊';
+            btn.title = muted ? '開啟音效' : '靜音';
+        }
+
+        function instantRestart() {
+            if (gameState === 'playing' || gameState === 'ended') {
+                startGame(difficulty);
+            } else {
+                startGame('apprentice');
+            }
+        }
+
+        function endGame() {
+            gameState = 'ended';
+            audio.stopBGM();
+
+            // 港式幽默稱號評級
+            let rankTitle = '焦炭製造機';
+            let rankDesc = '唔緊要，下次落爐記得較細啲火候！';
+            if (heat >= 90 && countMiss <= 3) {
+                rankTitle = '出爐餅神';
+                rankDesc = '成條街嘅街坊都排晒隊買你整嘅老餅！';
+            } else if (heat >= 70) {
+                rankTitle = '老街坊至愛';
+                rankDesc = '火候啱啱好，外脆內軟，師傅都讚好！';
+            } else if (heat >= 40) {
+                rankTitle = '半桶水學徒';
+                rankDesc = '賣相唔錯，繼續跟住節拍練熟啲啦！';
+            }
+
+            document.getElementById('res-rank-title').textContent = rankTitle;
+            document.getElementById('res-rank-desc').textContent = rankDesc;
+            document.getElementById('res-score').textContent = score.toLocaleString();
+            document.getElementById('res-max-combo').textContent = maxCombo;
+            document.getElementById('res-perfect').textContent = countPerfect;
+            document.getElementById('res-good').textContent = countGood;
+            document.getElementById('res-miss').textContent = countMiss;
+
+            const overlay = document.getElementById('overlay-result');
+            overlay.classList.remove('hidden');
+            overlay.classList.add('flex');
+        }
+
+        function updateHUD() {
+            uiScore.textContent = score.toLocaleString();
+            uiCombo.textContent = combo;
+            const remain = Math.max(0, Math.ceil(GAME_DURATION - elapsedSec));
+            uiTime.textContent = remain;
+            uiHeatBar.style.width = `${Math.min(100, Math.max(0, heat))}%`;
+            uiHeatText.textContent = `${Math.round(heat)}%`;
+            if (heat >= 70) {
+                uiHeatBar.classList.add('heat-full');
+            } else {
+                uiHeatBar.classList.remove('heat-full');
+            }
+        }
+
+        // ---------- 5. 判定與打擊輸入處理 ----------
+        function triggerInput(inputType) {
+            if (gameState !== 'playing') return;
+
+            // 觸發音效與按鈕動畫
+            targetPulse = 1.0;
+            flashButton(inputType);
+
+            if (inputType === 'green') audio.playGreenHit();
+            else if (inputType === 'red') audio.playRedHit();
+            else if (inputType === 'gold') audio.playGoldHit();
+
+            // 尋找最接近判定時間且尚未被擊中的餅
+            const perfectWindow = 0.085;
+            const goodWindow = 0.165;
+            const missWindow = 0.24;
+
+            let closestNote = null;
+            let minDiff = Infinity;
+
+            for (const note of notes) {
+                if (note.hit || note.missed) continue;
+                const diff = Math.abs(note.time - elapsedSec);
+                if (diff < minDiff && diff <= missWindow) {
+                    minDiff = diff;
+                    closestNote = note;
+                }
+            }
+
+            if (!closestNote) return; // 空打不扣分
+
+            const pos = getTargetPos();
+
+            // 顏色匹配判定
+            if (closestNote.type === inputType) {
+                closestNote.hit = true;
+                const isGold = closestNote.type === 'gold';
+                const mult = isGold ? 2 : 1;
+
+                if (minDiff <= perfectWindow) {
+                    // 完美！
+                    score += 300 * mult + Math.min(combo, 50) * 5;
+                    combo++;
+                    maxCombo = Math.max(maxCombo, combo);
+                    countPerfect++;
+                    heat = Math.min(100, heat + (isGold ? 6 : 3.5));
+                    spawnJudgeText('完美！', '#ffd700', pos.x, pos.y - 52);
+                    spawnParticles(pos.x, pos.y, isGold ? '#ffe866' : '#ffb833', isGold ? 22 : 14);
+                } else if (minDiff <= goodWindow) {
+                    // 好！
+                    score += 100 * mult;
+                    combo++;
+                    maxCombo = Math.max(maxCombo, combo);
+                    countGood++;
+                    heat = Math.min(100, heat + (isGold ? 3 : 1.8));
+                    spawnJudgeText('好！', '#5eead4', pos.x, pos.y - 52);
+                    spawnParticles(pos.x, pos.y, '#5eead4', 10);
+                } else {
+                    // 太早或太遲
+                    handleMiss(closestNote, pos);
+                }
+            } else {
+                // 按錯顏色 -> 整燶咗！
+                handleMiss(closestNote, pos);
+            }
+
+            updateHUD();
+        }
+
+        function handleMiss(note, pos) {
+            note.missed = true;
+            combo = 0;
+            countMiss++;
+            heat = Math.max(0, heat - 4.5);
+            audio.playMiss();
+            spawnJudgeText('整燶咗！', '#9ca3af', pos.x, pos.y - 52);
+            spawnSmoke(pos.x, pos.y);
+        }
+
+        function flashButton(type) {
+            const el = type === 'green' ? btnGreen : type === 'gold' ? btnGold : btnRed;
+            el.classList.add('active');
+            setTimeout(() => el.classList.remove('active'), 110);
+        }
+
+        // 鍵盤事件監聽 (D/F, J/K, Space)
+        window.addEventListener('keydown', (e) => {
+            if (e.repeat) return;
+            const key = e.code;
+            if (key === 'KeyD' || key === 'KeyF') {
+                triggerInput('green');
+            } else if (key === 'KeyJ' || key === 'KeyK') {
+                triggerInput('red');
+            } else if (key === 'Space') {
+                e.preventDefault();
+                triggerInput('gold');
+            }
+        });
+
+        // 滑鼠與觸控點擊綁定（支援多點觸控快速點擊）
+        function bindPad(el, type) {
+            el.addEventListener('pointerdown', (e) => {
+                e.preventDefault();
+                triggerInput(type);
+            });
+        }
+        bindPad(btnGreen, 'green');
+        bindPad(btnGold, 'gold');
+        bindPad(btnRed, 'red');
+
+        // ---------- 6. 特效粒子與浮動文字 ----------
+        function spawnJudgeText(text, color, x, y) {
+            judgeTexts.push({
+                text, color, x, y,
+                life: 1.0,
+                vy: -48
+            });
+        }
+
+        function spawnParticles(x, y, color, count) {
+            for (let i = 0; i < count; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = 70 + Math.random() * 170;
+                particles.push({
+                    x, y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    size: 4 + Math.random() * 5,
+                    color,
+                    life: 1.0,
+                    isSmoke: false
+                });
+            }
+        }
+
+        function spawnSmoke(x, y) {
+            for (let i = 0; i < 8; i++) {
+                particles.push({
+                    x: x + (Math.random() - 0.5) * 30,
+                    y: y + (Math.random() - 0.5) * 20,
+                    vx: (Math.random() - 0.5) * 40,
+                    vy: -50 - Math.random() * 60,
+                    size: 10 + Math.random() * 12,
+                    color: '#6b7280',
+                    life: 0.9,
+                    isSmoke: true
+                });
+            }
+        }
+
+        // ---------- 7. 繪製餅乾造型與遊戲主迴圈 ----------
+        function drawBiscuit(x, y, type, time) {
+            ctx.save();
+            ctx.translate(x, y);
+
+            if (type === 'green') {
+                // 綠豆餅
+                ctx.beginPath();
+                ctx.arc(0, 0, 28, 0, Math.PI * 2);
+                ctx.fillStyle = '#2d8a56';
+                ctx.fill();
+                ctx.lineWidth = 4;
+                ctx.strokeStyle = '#e6f5ec';
+                ctx.stroke();
+
+                // 餅紋內圈
+                ctx.beginPath();
+                ctx.arc(0, 0, 19, 0, Math.PI * 2);
+                ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+                ctx.lineWidth = 2;
+                ctx.setLineDash([4, 4]);
+                ctx.stroke();
+                ctx.setLineDash([]);
+
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 16px "Noto Serif TC", serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('綠', 0, 1);
+            } else if (type === 'red') {
+                // 紅豆餅
+                ctx.beginPath();
+                ctx.arc(0, 0, 28, 0, Math.PI * 2);
+                ctx.fillStyle = '#c93b2b';
+                ctx.fill();
+                ctx.lineWidth = 4;
+                ctx.strokeStyle = '#fceae8';
+                ctx.stroke();
+
+                ctx.beginPath();
+                ctx.arc(0, 0, 19, 0, Math.PI * 2);
+                ctx.strokeStyle = 'rgba(255,230,220,0.5)';
+                ctx.lineWidth = 2;
+                ctx.setLineDash([4, 4]);
+                ctx.stroke();
+                ctx.setLineDash([]);
+
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 16px "Noto Serif TC", serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('紅', 0, 1);
+            } else {
+                // 金黃大餅（蛋撻王 - 閃亮特效）
+                const glow = 1 + Math.sin(time * 12) * 0.08;
+                ctx.scale(glow, glow);
+
+                ctx.shadowColor = '#ffd700';
+                ctx.shadowBlur = 18;
+
+                // 酥皮波浪邊
+                ctx.beginPath();
+                const spikes = 12;
+                const outerR = 38;
+                const innerR = 32;
+                for (let i = 0; i < spikes * 2; i++) {
+                    const r = i % 2 === 0 ? outerR : innerR;
+                    const a = (i * Math.PI) / spikes;
+                    if (i === 0) ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+                    else ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+                }
+                ctx.closePath();
+                ctx.fillStyle = '#d98a1c';
+                ctx.fill();
+                ctx.lineWidth = 3;
+                ctx.strokeStyle = '#fff3b0';
+                ctx.stroke();
+
+                // 蛋漿內心
+                ctx.shadowBlur = 0;
+                ctx.beginPath();
+                ctx.arc(0, 0, 26, 0, Math.PI * 2);
+                ctx.fillStyle = '#ffcf33';
+                ctx.fill();
+
+                ctx.fillStyle = '#5c3100';
+                ctx.font = '900 18px "Noto Serif TC", serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('王', 0, 1);
+            }
+
+            ctx.restore();
+        }
+
+        function gameLoop(now) {
+            const dt = (now - lastFrameTime) / 1000;
+            lastFrameTime = now;
+
+            if (gameState === 'playing') {
+                elapsedSec = (now - startTime) / 1000;
+                if (elapsedSec >= GAME_DURATION) {
+                    endGame();
+                    return;
+                }
+            }
+
+            const w = trackContainer.clientWidth;
+            const h = trackContainer.clientHeight;
+            const target = getTargetPos();
+            const speed = w / (difficulty === 'master' ? 1.85 : 2.35); // px/sec
+
+            ctx.clearRect(0, 0, w, h);
+
+            // 1. 繪製中央軌道導引線
+            ctx.strokeStyle = 'rgba(255, 224, 160, 0.22)';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(0, target.y - 44);
+            ctx.lineTo(w, target.y - 44);
+            ctx.moveTo(0, target.y + 44);
+            ctx.lineTo(w, target.y + 44);
+            ctx.stroke();
+
+            // 2. 繪製左側「烘焗爐／判定圈」
+            if (targetPulse > 0) targetPulse = Math.max(0, targetPulse - dt * 6);
+            const pulseR = 34 + targetPulse * 12;
+
+            ctx.save();
+            ctx.translate(target.x, target.y);
+
+            // 爐圈外發光
+            ctx.beginPath();
+            ctx.arc(0, 0, pulseR + 8, 0, Math.PI * 2);
+            ctx.fillStyle = targetPulse > 0 ? `rgba(255, 210, 80, ${targetPulse * 0.4})` : 'rgba(255, 190, 90, 0.1)';
+            ctx.fill();
+
+            // 主判定圈
+            ctx.beginPath();
+            ctx.arc(0, 0, 34, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(40, 20, 10, 0.65)';
+            ctx.fill();
+            ctx.lineWidth = 5;
+            ctx.strokeStyle = targetPulse > 0 ? '#ffe866' : '#f2c94c';
+            ctx.stroke();
+
+            // 內虛線
+            ctx.beginPath();
+            ctx.arc(0, 0, 26, 0, Math.PI * 2);
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = 'rgba(255, 240, 200, 0.6)';
+            ctx.setLineDash([5, 5]);
+            ctx.stroke();
+            ctx.setLineDash([]);
+            ctx.restore();
+
+            // 3. 更新與繪製軌道上的餅
+            for (const note of notes) {
+                if (note.hit || note.missed) continue;
+
+                const timeDiff = note.time - elapsedSec;
+                const x = target.x + timeDiff * speed;
+
+                // 超過判定範圍仍未按 -> 整燶咗！
+                if (timeDiff < -0.22) {
+                    handleMiss(note, target);
+                    updateHUD();
+                    continue;
+                }
+
+                // 只繪製畫面內的餅
+                if (x > -60 && x < w + 60) {
+                    drawBiscuit(x, target.y, note.type, elapsedSec);
+                }
+            }
+
+            // 4. 更新與繪製粒子效果
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.x += p.vx * dt;
+                p.y += p.vy * dt;
+                p.life -= dt * (p.isSmoke ? 1.4 : 2.2);
+                if (p.life <= 0) {
+                    particles.splice(i, 1);
+                    continue;
+                }
+                ctx.save();
+                ctx.globalAlpha = p.life;
+                ctx.fillStyle = p.color;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.isSmoke ? p.size * (1.4 - p.life * 0.4) : p.size * p.life, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+
+            // 5. 更新與繪製判定文字
+            for (let i = judgeTexts.length - 1; i >= 0; i--) {
+                const jt = judgeTexts[i];
+                jt.y += jt.vy * dt;
+                jt.life -= dt * 1.6;
+                if (jt.life <= 0) {
+                    judgeTexts.splice(i, 1);
+                    continue;
+                }
+                ctx.save();
+                ctx.globalAlpha = jt.life;
+                ctx.font = '900 28px "Noto Serif TC", serif';
+                ctx.textAlign = 'center';
+                ctx.strokeStyle = '#2c1a0e';
+                ctx.lineWidth = 5;
+                ctx.strokeText(jt.text, jt.x, jt.y);
+                ctx.fillStyle = jt.color;
+                ctx.fillText(jt.text, jt.x, jt.y);
+                ctx.restore();
+            }
+
+            updateHUD();
+            animFrameId = requestAnimationFrame(gameLoop);
+        }
+    </script>
+</body>
+</html>
